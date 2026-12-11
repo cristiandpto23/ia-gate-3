@@ -1,7 +1,7 @@
 [project]
 name = "proyecto-ia"
 version = "0.1.0"
-description = "Add your description here"
+description = "Servicio RAG del Centro Odontologico Perla del Norte (ia-gate-3)"
 readme = "README.md"
 authors = [
     { name = "cristiandpto23", email = "cristian.web.development@gmail.com" }

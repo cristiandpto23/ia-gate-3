@@ -1,4 +1,4 @@
-# Servicio IA Modular con RAG — Centro Odontológico Perla del Norte (Gate 2)
+# Servicio IA Modular con RAG — Centro Odontológico Perla del Norte (Gate 3)
 
 Servicio RAG en Python para responder consultas de pacientes del Centro Odontológico Perla del Norte a partir de su base de conocimiento en Markdown, con citación obligatoria de fuentes, filtro anti-inyección de prompt, observabilidad estructurada con `trace_id` en disco, telemetría de latencia y costo estimado, y punto de supervisión humana con LangGraph.
 
