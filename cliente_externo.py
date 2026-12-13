@@ -18,7 +18,7 @@ def main(base_url):
             veredicto = "PASA " if ok else "FALLA"
             print(
                 f"{veredicto} {caso['id']} {caso['metodo']} "
-                f"{caso['ruta']} -&gt; esperado {caso['estado']}, "
+                f"{caso['ruta']} -> esperado {caso['estado']}, "
                 f"obtenido {estado}"
             )
             cumplidos += 1 if ok else 0
@@ -26,7 +26,7 @@ def main(base_url):
     return cumplidos == len(CASOS)
 
 if __name__ == "__main__":
-    base = sys.argv[6] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+    base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
     try:
         resultado = main(base)
     except httpx2.ConnectError:
