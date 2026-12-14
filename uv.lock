@@ -2209,7 +2209,6 @@ source = { editable = "." }
 dependencies = [
     { name = "chromadb" },
     { name = "fastapi" },
-    { name = "httpx2" },
     { name = "langchain" },
     { name = "langchain-chroma" },
     { name = "langchain-classic" },
@@ -2224,6 +2223,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "httpx2" },
     { name = "pytest" },
 ]
 
@@ -2231,7 +2231,6 @@ dev = [
 requires-dist = [
     { name = "chromadb", specifier = ">=1.5.9" },
     { name = "fastapi", specifier = "==0.143.0" },
-    { name = "httpx2", specifier = "==2.13.0" },
     { name = "langchain", specifier = ">=1.4.10" },
     { name = "langchain-chroma", specifier = ">=1.2.0" },
     { name = "langchain-classic", specifier = ">=1.0.8" },
@@ -2245,7 +2244,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+dev = [
+    { name = "httpx2", specifier = "==2.13.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+]
 
 [[package]]
 name = "pyasn1"
