@@ -1,3 +1,5 @@
+from servicio.contratos import Fragmento, exigir
+
 BASE_CLINICA = [
     {
         "fuente": "horarios.md",
@@ -94,6 +96,9 @@ def empaquetar(texto: str, fragmentos: list[dict[str, str]]) -> tuple[str, list[
 def ejecutar(pregunta: str, modelo=None) -> tuple[str, list[str]]:
     modelo = modelo or ModeloSimulado()
     fragmentos = recuperar(pregunta)
+    exigir(list[Fragmento], fragmentos, "recuperar")
     prompt = construir_prompt(pregunta, fragmentos)
     texto = modelo.generar(prompt)
+    exigir(str, texto, "generar")
     return empaquetar(texto, fragmentos)
+
