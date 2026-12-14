@@ -18,7 +18,7 @@ def main(base_url):
             veredicto = "PASA " if ok else "FALLA"
             print(
                 f"{veredicto} {caso['id']} {caso['metodo']} "
-                f"{caso['ruta']} -&gt; esperado {caso['estado']}, "
+                f"{caso['ruta']} -> esperado {caso['estado']}, "
                 f"obtenido {estado}"
             )
             cumplidos += 1 if ok else 0
