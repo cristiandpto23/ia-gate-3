@@ -16,5 +16,5 @@ Se siguió únicamente: README.md
 
 ## Hallazgos
 
-- Hallazgo 1 (documentación / pruebas locales): al seguir el paso 4 del `README.md` en el clon limpio tras instalar con `python -m pip install -r requirements.txt`, el comando `python -m pytest test_gate2.py -v` falló con `No module named pytest`.
+- Hallazgo 1 (VC-2): al seguir el paso 4 del `README.md` en el clon limpio tras instalar con `python -m pip install -r requirements.txt`, el comando `python -m pytest test_gate2.py -v` falló con `No module named pytest`.
   Decisión: aceptado - se mantiene `pytest` fuera de `requirements.txt` para no incluir herramientas de testing en la imagen de producción, y se documenta en el `README.md` que para pruebas locales con `pip` debe instalarse `pytest` aparte (o ejecutarse con `uv`).

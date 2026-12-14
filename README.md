@@ -6,7 +6,7 @@ Servicio RAG en Python para responder consultas de pacientes del Centro Odontol�
 
 - Python 3.12 o superior (compatible con Python 3.10+).
 - Una clave de API de Gemini (`GEMINI_API_KEY`).
-- Docker y Docker Compose (para levantar el stack completo de API + interfaz web).
+- Docker y Docker Compose (`docker compose version`) con los puertos `8000` y `8080` libres.
 
 ## Configuración
 
@@ -62,10 +62,10 @@ Construye el índice vectorial persistido en `vectorstore/` a partir de los docu
 python indexar_corpus.py
 ```
 
-Para actualizar incrementalmente un único archivo modificado sin reconstruir todo el índice:
+Para actualizar incrementalmente un único archivo modificado sin reconstruir todo el índice (por ejemplo, indicando el nombre del documento dentro de `data/knowledge_base/`):
 
 ```powershell
-python indexar_corpus.py horarios.md
+python indexar_corpus.py <nombre_archivo>
 ```
 
 ### 2. Ejecutar el servicio RAG de punta a punta
@@ -105,42 +105,42 @@ python docs/docs-gate2/matriz_riesgos.py
 python docs/docs-gate2/registro_prompts.py
 ```
 
-## Despliegue con Docker Compose
+## Cómo arrancar
 
-### Requisitos previos
-- Docker y Docker Compose disponibles (`docker compose version`).
-- Puertos `8000` y `8080` libres.
-- Haber ejecutado `python indexar_corpus.py` al menos una vez para generar `vectorstore/` antes de construir la imagen de la API.
+> **Nota previa:** asegúrate de haber ejecutado `python indexar_corpus.py` al menos una vez para generar `vectorstore/` antes de construir la imagen de la API.
 
-### Levantar, consultar y apagar
-1. Construye y levanta ambos servicios en segundo plano:
-
-   ```powershell
-   docker compose up -d --build
-   ```
-
-2. Comprueba que tanto `api` como `interfaz` reportan estado `healthy`:
-
-   ```powershell
-   docker compose ps
-   ```
-
-3. Accede a los servicios:
-   - **Interfaz web:** `http://127.0.0.1:8080` (estado en `/salud`)
-   - **API FastAPI:** `http://127.0.0.1:8000` (documentación interactiva en `/docs` y estado en `/salud`)
-
-4. Para detener los contenedores y limpiar la red del proyecto:
-
-   ```powershell
-   docker compose down
-   ```
-
-### Verificación automática del stack
-Con los puertos `8000` y `8080` libres (tras `docker compose down`), ejecuta el verificador de composición (`STK-1` a `STK-7`) y la batería de `casos.py`:
-
-```powershell
-uv run python verificar_stack.py
+```bash
+docker compose up -d --build
 ```
+
+Cuando termine, la solución queda disponible en estas direcciones:
+
+- API y su documentación: `http://localhost:8000/docs` (estado en `/salud`)
+- Interfaz web: `http://localhost:8080` (estado en `/salud`)
+
+## Cómo comprobar que funciona
+
+1. `docker compose ps` debe mostrar `api` e `interfaz` en estado `healthy`.
+2. Abre `http://localhost:8080`, escribe una consulta sobre los documentos de la clínica y envíala: debe aparecer una respuesta con sus fuentes.
+3. Para ejecutar la verificación automática del stack (`STK-1` a `STK-7`) y la batería de `casos.py` (con los puertos `8000` y `8080` libres tras detener los contenedores):
+
+   ```powershell
+   uv run python verificar_stack.py
+   ```
+
+   Debe terminar con `"7 de 7 comprobaciones cumplidas"`.
+
+## Cómo detener
+
+```bash
+docker compose down
+```
+
+## Problemas frecuentes
+
+- **`Bind for 0.0.0.0:8000 failed: port is already allocated`:** Otro programa o contenedor usa el puerto. Detenlo o cambia el número de la izquierda en `ports` dentro de `compose.yaml`.
+- **`/salud` indica que falta la clave:** Es normal si no definiste `GEMINI_API_KEY` en `.env`. Si ya la definiste, recrea los contenedores con `docker compose up -d`.
+- **La interfaz responde 502:** La API no está disponible; revisa sus registros con `docker compose logs api`.
 
 ## Estructura
 
@@ -148,10 +148,7 @@ uv run python verificar_stack.py
 .
 ├── compose.yaml                    # Orquestación de los servicios api e interfaz
 ├── Dockerfile                      # Imagen de la API FastAPI con salud y usuario no root
-├── interfaz/
-│   ├── Dockerfile                  # Imagen de la interfaz web con salud y usuario no root
-│   ├── main.py                     # Interfaz web mínima que consume la API por red interna
-│   └── requirements.txt            # Dependencias de la interfaz
+├── interfaz/                       # Interfaz web mínima en FastAPI (Dockerfile, código y dependencias)
 ├── servicio/                       # API FastAPI y esquema de consultas/errores
 ├── casos.py                        # Tabla de casos de prueba contra la API
 ├── verificar_stack.py              # Verificación automática del stack (STK-1 a STK-7)
@@ -160,21 +157,10 @@ uv run python verificar_stack.py
 ├── registro_rag.py                 # Telemetría de latencia por etapa, tokens y costo estimado
 ├── ensayo_gate2.py                 # Ensayo funcional del pipeline sin consumo de API
 ├── test_gate2.py                   # Suite pytest de los 4 criterios no compensables
-├── logs/
-│   └── auditoria.jsonl             # Trazas estructuradas correlacionadas por trace_id
+├── logs/                           # Trazas estructuradas correlacionadas por trace_id (auditoria.jsonl)
 ├── registros_latencia_costo.jsonl  # Registro operativo de tiempos, tokens y costo en USD
-├── data/
-│   └── knowledge_base/             # Corpus Markdown de la clínica (horarios, citas, urgencias, etc.)
-├── docs/
-│   ├── verificacion_cruzada.md     # Registro de la verificación cruzada entre pares (VC-1 a VC-6)
-│   └── docs-gate2/
-│       ├── decision.py                 # Matriz de 5 preguntas y generador de decisión de personalización
-│       ├── decision_personalizacion.md # Fundamentación de RAG frente a fine-tuning y PEFT
-│       ├── evaluacion_recuperacion.py  # Evaluación precision@k y recall@k sobre el corpus (k=3 y k=5)
-│       ├── resultados_evaluacion.txt   # Resultados guardados de la última evaluación
-│       ├── matriz_riesgos.py           # Matriz de riesgos con sensibilidad y puntos de supervisión
-│       ├── registro_prompts.py         # Historial versionado de prompts con huella SHA-256 y diff
-│       └── registro_ensayo.md          # Registro de hallazgos, correcciones y verificación final
+├── data/knowledge_base/            # Corpus Markdown de la clínica (horarios, citas, urgencias, etc.)
+├── docs/                           # Verificación cruzada (docs/verificacion_cruzada.md) y entregables del Gate 2 (docs/docs-gate2/)
 ├── src/                            # Módulos y prácticas de bloques anteriores
 ├── .env.example                    # Plantilla de configuración local
 ├── pyproject.toml                  # Metadatos y dependencias del paquete
