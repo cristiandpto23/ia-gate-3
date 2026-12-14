@@ -41,7 +41,7 @@ Los ejemplos incluyen comandos para PowerShell en Windows y para una shell de Li
 4. Copia `.env.example` a `.env` y agrega tu clave de Gemini:
 
    ```env
-   GEMINI_API_KEY=tu_clave_de_gemini
+   GEMINI_API_KEY=
    ```
 
    No compartas ni subas `.env`; está excluido de Git junto con `.venv/` y `vectorstore/`.
