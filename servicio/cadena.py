@@ -76,9 +76,10 @@ def construir_prompt(pregunta, fragmentos):
     )
     
 class ModeloSimulado:
-    """Hace de modelo sin red ni clave: usa la primera línea, o todas
-    si la instrucción pide "todo el contexto"."""
-
+    """Hace de modelo sin red ni clave: usa la primera linea.""" 
+    
+    nombre = "simulado"
+    
     def generar(self, prompt: str) -> str:
         instruccion, _, resto = prompt.partition("Contexto:\n")
         contexto, _, _ = resto.partition("\nPregunta:")

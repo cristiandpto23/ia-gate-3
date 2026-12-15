@@ -4,6 +4,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from servicio.contratos import ContratoIncumplido
+from servicio.respaldo import ModeloNoDisponible
 
 
 logger = logging.getLogger("servicio")
@@ -47,7 +48,16 @@ async def error_interno(request, exc):
     )
     return error(500, "error_interno", "Ocurrio un error inesperado.")
 
+async def modelo_no_disponible(request, exc):
+    return error(
+        503,
+        "modelo_no_disponible",
+        f"El modelo no esta disponible: {exc}.",
+    )
+
 def registrar(app):
     app.add_exception_handler(RequestValidationError, entrada_invalida)
     app.add_exception_handler(StarletteHTTPException, error_http)
     app.add_exception_handler(Exception, error_interno)
+    app.add_exception_handler(ModeloNoDisponible, modelo_no_disponible)
+

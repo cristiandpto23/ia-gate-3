@@ -35,7 +35,6 @@ COMPONENTES = [
     ),
     ("API", "real", "contenedor perla-del-norte/api"),
     ("Recuperación", "simulado", "manual en memoria (cadena.py)"),
-    ("Modelo", "simulado", "ModeloSimulado, sin red ni clave"),
     ("Datos de pedidos", "simulado", "PEDIDOS en logica.py"),
 ]
 
@@ -51,6 +50,23 @@ PARTE_MANUAL = """## Qué se observó
 
 [COMPLETAR] Una sola acción concreta para la próxima iteración.
 """
+
+def modelo_activo():
+    """Pregunta a la API que modelo atiende: no lo declara el script."""
+    try:
+        datos = httpx.get(
+            ee.DESTINOS["api"] + "/salud", timeout=5
+        ).json()
+    except (httpx.HTTPError, ValueError):
+        return "desconocido"
+    return datos.get("modelo_activo", "desconocido")
+
+DETALLE_MODELO = {
+    "simulado": "ModeloSimulado, sin red ni clave",
+    "respaldo": "ModeloRespaldo, porque el modelo real no esta listo",
+    "real": "modelo real de Gemini",
+    "ninguno": "ningun modelo disponible",
+}
 
 def comando(*args):
     r = subprocess.run(args, capture_output=True, text=True)
@@ -122,7 +138,11 @@ def zona_automatica():
         "| Componente | Modo | Detalle |",
         "|---|---|---|",
     ]
-    lineas += [f"| {c} | {m} | {d} |" for c, m, d in COMPONENTES]
+    modelo = modelo_activo()
+    detalle = DETALLE_MODELO.get(modelo, "no se pudo consultar")
+    filas = COMPONENTES + [("Modelo", modelo, detalle)]
+    lineas += [f"| {c} | {m} | {d} |" for c, m, d in filas]
+
     lineas += [
         "",
         "## Resultados",
