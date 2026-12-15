@@ -2,6 +2,7 @@ import logging
 
 from servicio import seguridad
 from servicio.contratos import Fragmento, exigir
+from servicio import fundamentacion, seguridad
 
 BASE_CLINICA = [
     {
@@ -120,6 +121,13 @@ def ejecutar(pregunta, modelo=None):
     texto = modelo.generar(prompt)
     exigir(str, texto, "generar")
     texto = seguridad.limpiar_salida(texto, internos=[INSTRUCCION])
+    problemas = fundamentacion.problemas_de_respaldo(
+        texto, fragmentos, SIN_INFORMACION
+    )
+    if problemas:
+        codigos = ",".join(codigo for codigo, _ in problemas)
+        logger.warning("respuesta sin respaldo codigos=%s", codigos)
+        return SIN_INFORMACION, []
     return empaquetar(texto, fragmentos)
 
 logger = logging.getLogger("servicio")

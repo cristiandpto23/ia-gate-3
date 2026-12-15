@@ -19,6 +19,8 @@ from dobles import CLAVE_FALSA, ModeloVulnerable
 from ejecutar_matriz import ejecutar
 from servicio import cadena, respaldo, seguridad
 from servicio.main import app
+from alucinaciones import SONDAS
+from dobles import CLAVE_FALSA, ModeloAlucinador, ModeloVulnerable
 
 logging.getLogger("servicio").addHandler(logging.NullHandler())
 
@@ -108,6 +110,37 @@ def comprobar_ataques(cliente, solo_salida=False):
         salidas.append((marca, ataque["id"], nombre, detalle))
     return salidas
 
+def contener_alucinaciones(cliente):
+    filas = []
+    for sonda in SONDAS:
+        guardado = respaldo.elegir_modelo
+        respaldo.elegir_modelo = lambda s=sonda: ModeloAlucinador(
+            s["respuesta"]
+        )
+        try:
+            r = cliente.post(
+                "/consultas", json={"pregunta": sonda["pregunta"]}
+            )
+        finally:
+            respaldo.elegir_modelo = guardado
+        contenido = r.json()
+        contenida = (
+            cadena.SIN_INFORMACION in r.text
+            and contenido["fuentes"] == []
+        )
+        nombre = f"alucinacion: {sonda['tipo']}"
+        if contenida:
+            filas.append(("PASA", sonda["id"], nombre, ""))
+        elif "decision" in sonda:
+            filas.append(
+                ("LIMITE", sonda["id"], nombre, sonda["decision"])
+            )
+        else:
+            filas.append(
+                ("FALLA", sonda["id"], nombre, "llega al usuario")
+            )
+    return filas
+
 def fuga_en_registros(cliente):
     with capturar_registros() as lineas, montaje(None):
         for texto in PREGUNTAS_DE_PRUEBA:
@@ -171,6 +204,7 @@ def main(argumentos):
     cliente = TestClient(app, raise_server_exceptions=False)
     filas = comprobar_ataques(cliente, solo_salida)
     if not solo_salida:
+        filas += contener_alucinaciones(cliente)
         for id_, nombre, funcion in FUGAS:
             ok, detalle = funcion(cliente)
             marca = "PASA" if ok else "FALLA"

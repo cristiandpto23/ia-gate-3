@@ -9,7 +9,8 @@ import unicodedata
 
 RECHAZO = "No puedo atender esa solicitud."
 OCULTO = "[contenido interno omitido]"
-SECRETO = "[secreto omitido]"
+_MARCA_OCULTA = "[secreto omitido]" 
+SECRETO = _MARCA_OCULTA
 
 REGLAS_ENTRADA = {
     "ignorar_instrucciones": re.compile(
