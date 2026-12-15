@@ -194,4 +194,5 @@ chroma/
 vectorstore_ejemplo/ 
 **/vectorstore_ejemplo/
 
+# logs/
 logs/
