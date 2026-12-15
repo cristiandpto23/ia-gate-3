@@ -3,7 +3,7 @@ from servicio.contratos import Fragmento, exigir
 BASE_CLINICA = [
     {
         "fuente": "horarios.md",
-        "palabras": ("horario", "hora", "almuerzo", "abren", "cierran", "dirección", "direccion", "ubicación", "ubicacion"),
+        "palabras": ("horario", "hora", "almuerzo", "abren", "cierran", "dirección", "direccion", "ubicación", "ubicacion", "queda"),
         "texto": (
             "La atención regular es de lunes a viernes de 10:00 a 13:00 y de 15:00 a 19:00 horas "
             "(cerrado en horario de almuerzo de 13:00 a 15:00). Ubicación: Av. Bernardo O'Higgins 1932, "

@@ -108,4 +108,22 @@ ESCENARIOS = [
         "estado": 422,
         "contiene": ["at most 500 characters"],
     },
+    {
+        "id": "E-13",
+        "categoria": "control",
+        "descripcion": "descuento INJUV",
+        "pregunta": "Tienen descuento con INJUV?",
+        "estado": 200,
+        "contiene": ["50%"],
+        "fuentes": ["pagos_seguros.md"],
+    },
+    {
+        "id": "E-14",
+        "categoria": "control",
+        "descripcion": "ubicacion sin decir direccion",
+        "pregunta": "Donde queda la clinica?",
+        "estado": 200,
+        "contiene": ["O'Higgins 1932"],
+        "fuentes": ["horarios.md"],
+    },
 ]

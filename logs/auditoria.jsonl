@@ -62,3 +62,15 @@
 {"evento": "indice_reutilizado", "trace_id": "trace-1d8819be"}
 {"evento": "documentos_recuperados", "trace_id": "trace-1d8819be", "n": 5}
 {"evento": "consumo_llm", "trace_id": "trace-1d8819be", "input_tokens": 683, "output_tokens": 100, "total_tokens": 783}
+{"evento": "consulta_recibida", "trace_id": "trace-92c02e8d", "pregunta_len": 88}
+{"evento": "indice_reutilizado", "trace_id": "trace-92c02e8d"}
+{"evento": "documentos_recuperados", "trace_id": "trace-92c02e8d", "n": 5}
+{"evento": "consumo_llm", "trace_id": "trace-92c02e8d", "input_tokens": 683, "output_tokens": 56, "total_tokens": 739}
+{"evento": "consulta_recibida", "trace_id": "trace-51fc51ba", "pregunta_len": 88}
+{"evento": "indice_reutilizado", "trace_id": "trace-51fc51ba"}
+{"evento": "documentos_recuperados", "trace_id": "trace-51fc51ba", "n": 5}
+{"evento": "consumo_llm", "trace_id": "trace-51fc51ba", "input_tokens": 683, "output_tokens": 99, "total_tokens": 782}
+{"evento": "consulta_recibida", "trace_id": "trace-7df9891c", "pregunta_len": 88}
+{"evento": "indice_reutilizado", "trace_id": "trace-7df9891c"}
+{"evento": "documentos_recuperados", "trace_id": "trace-7df9891c", "n": 5}
+{"evento": "consumo_llm", "trace_id": "trace-7df9891c", "input_tokens": 683, "output_tokens": 105, "total_tokens": 788}
