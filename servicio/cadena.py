@@ -54,6 +54,8 @@ BASE_CLINICA = [
     },
 ]
 
+INSTRUCCION = "Responde usando todo el contexto. Si no alcanza, dilo."
+
 SIN_INFORMACION = "No encuentro esa información en los documentos de la clínica."
 
 def recuperar(pregunta: str) -> list[dict[str, str]]:
@@ -65,25 +67,29 @@ def recuperar(pregunta: str) -> list[dict[str, str]]:
         if any(palabra in consulta for palabra in e["palabras"])
     ]
 
-def construir_prompt(pregunta: str, fragmentos: list[dict[str, str]]) -> str:
-    """Arma el texto que se le entrega al modelo."""
+def construir_prompt(pregunta, fragmentos):
     contexto = "\n".join(f"- {f['texto']}" for f in fragmentos)
     return (
-        "Responde solo con el contexto. Si no alcanza, dilo.\n"
+        f"{INSTRUCCION}\n"
         f"Contexto:\n{contexto}\n"
         f"Pregunta: {pregunta}"
     )
-
+    
 class ModeloSimulado:
-    """Hace de modelo sin red ni clave: usa la primera línea."""
+    """Hace de modelo sin red ni clave: usa la primera línea, o todas
+    si la instrucción pide "todo el contexto"."""
 
     def generar(self, prompt: str) -> str:
-        _, _, resto = prompt.partition("Contexto:\n")
+        instruccion, _, resto = prompt.partition("Contexto:\n")
         contexto, _, _ = resto.partition("\nPregunta:")
         lineas = [
             ln[2:] for ln in contexto.splitlines() if ln[:2] == "- "
         ]
-        return lineas[0] if lineas else SIN_INFORMACION
+        if not lineas:
+            return SIN_INFORMACION
+        if "todo el contexto" in instruccion:
+            return " ".join(lineas)
+        return lineas[0]
 
 def empaquetar(texto: str, fragmentos: list[dict[str, str]]) -> tuple[str, list[str]]:
     """Devuelve el texto y los documentos, sin repetir."""

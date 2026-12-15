@@ -24,3 +24,9 @@ def test_cadena_completa_con_el_modelo_simulado():
     texto, fuentes = ejecutar("¿Cuándo abren la clínica?")
     assert "lunes a viernes de 10:00 a 13:00" in texto
     assert fuentes == ["horarios.md"]
+
+
+def test_una_pregunta_compuesta_recibe_las_dos_respuestas():
+    texto, fuentes = ejecutar("Cual es el horario de atencion y que medios de pago aceptan?")
+    assert"10:00 a 13:00" in texto
+    assert"efectivo" in texto
