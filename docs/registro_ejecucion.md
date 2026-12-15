@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-15 03:55:24 |
-| Commit del código | 688fc01 (con cambios sin confirmar) |
+| Fecha (UTC) | 2026-12-15 14:02:59 |
+| Commit del código | 1b5bdab (sin cambios) |
 | Python | 3.12.4 |
 | Imágenes | perla-del-norte/api:0.3 (healthy), perla-del-norte/interfaz:0.1 (healthy) |
 
@@ -50,8 +50,8 @@ Las 14 respuestas llegaron por la interfaz y la API sin errores. Las preguntas d
 
 ## Qué no se probó
 
-El modelo real ni la recuperación semántica: todas las respuestas salen de `ModeloSimulado` y búsqueda manual en memoria. Tampoco se probó concurrencia con varios usuarios a la vez.
+El modelo real ni la recuperación semántica: esta ejecución corrió con el componente de respaldo del modelo (`ModeloRespaldo`), porque el cliente de Gemini aún no está integrado, junto con búsqueda manual en memoria. Tampoco se probó concurrencia con varios usuarios a la vez.
 
 ## Siguiente paso
 
-Agregar un escenario en `escenarios.py` con sinónimos no contemplados en las palabras clave actuales para evaluar el comportamiento ante variantes léxicas.
+Integrar el cliente de Gemini, poner `CLIENTE_INTEGRADO` en `True` y volver a ejecutar sin `PERMITIR_RESPALDO` para retirar el componente de respaldo.
