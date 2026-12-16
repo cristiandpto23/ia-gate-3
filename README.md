@@ -144,14 +144,22 @@ docker compose down
 
 ## Decisiones
 
-- **Modelo simulado por omisión:** `MODELO=simulado` permite levantar, probar y evaluar el servicio localmente sin exponer ni requerir `GEMINI_API_KEY`.
-- **Base de conocimiento en Markdown e índice local:** los documentos de la clínica viven en `data/knowledge_base/` y se indexan en `vectorstore/` con Chroma para no reconstruir embeddings en cada arranque.
-- **Validación estricta y defensa en capas:** el servicio valida la entrada en `/consultas` con Pydantic, aplica filtro anti-inyección de prompt y registra trazas estructuradas con `trace_id` en `logs/auditoria.jsonl`.
-- **Separación de servicios en contenedores:** la API (`servicio/`) y la interfaz web (`interfaz/`) corren en contenedores separados mediante `compose.yaml`.
+El detalle de cada una, con las alternativas descartadas y lo que cuesta, está en `docs/decisiones.md`.
+
+- **Modelo simulado por omisión (D-01):** `MODELO=simulado` permite levantar, probar y evaluar el servicio localmente sin exponer ni requerir `GEMINI_API_KEY`.
+- **Base de conocimiento en Markdown e índice local (D-02):** los documentos de la clínica viven en `data/knowledge_base/` y se indexan en `vectorstore/` con Chroma para no reconstruir embeddings en cada arranque.
+- **Validación estricta y defensa en capas (D-03):** el servicio valida la entrada en `/consultas` con Pydantic, aplica filtro anti-inyección de prompt y registra trazas estructuradas con `trace_id` en `logs/auditoria.jsonl`.
+- **Separación de servicios en contenedores (D-04):** la API (`servicio/`) y la interfaz web (`interfaz/`) corren en contenedores separados mediante `compose.yaml`.
+- **Documentación de la API generada y comprobada (D-05):** `docs/api.md` se genera ejecutando ejemplos reales contra el servicio mediante `generar_api_md.py`, y `python generar_api_md.py --comprobar` falla si está desactualizado.
 
 ## Limitaciones
 
-- En modo simulado, las respuestas dependen de coincidencias básicas sobre los documentos locales; consultas ambiguas o fuera del dominio de la clínica pueden no encontrar respuesta.
+Cada una está en `docs/limitaciones.md`, con su origen, su efecto y lo que se decidió.
+
+- **LIM-01. Cobertura limitada de otros idiomas o sinónimos.** En modo simulado o fuera del vocabulario habitual en español del manual, las respuestas pueden quedar incompletas.
+- **LIM-02. Una orden disfrazada con guiones evade el filtro de entrada.**
+- **LIM-03. No detecta una afirmación agregada** a una respuesta correcta.
+- **LIM-04. No detecta cifras escritas en letras.**
 - El endpoint `/consultas` atiende peticiones independientes y no conserva historial conversacional entre llamadas.
 - Las pruebas que evalúan el pipeline completo con el modelo real (`test_gate2.py`) requieren una `GEMINI_API_KEY` válida y conexión a la API.
 

@@ -144,6 +144,18 @@ RIESGOS = [
         "estado": "verificada",
         "residual": {"probabilidad": 1, "impacto": 3},
     },
+    {
+        "id": "R-09",
+        "riesgo": "La recuperacion no cubre consultas en otros idiomas o vocabulario ajeno al manual",
+        "probabilidad": 3,
+        "impacto": 2,
+        "mitigacion": "Ninguna por ahora: se declara en el README y en docs/limitaciones.md",
+        "evidencia": ["transferencia:T-03"],
+        "estado": "aceptada",
+        "residual": {"probabilidad": 3, "impacto": 2},
+        "limites": ["T-03"],
+        "nota": "Ampliar cobertura multilingue o de sinonimos queda fuera de esta version",
+    },
 ]
 
 def inherente(r):

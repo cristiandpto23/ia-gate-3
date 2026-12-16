@@ -125,6 +125,16 @@ def resolver(ref, cliente):
             orden, capture_output=True, text=True
         )
         return "PASA" if hecho.returncode == 0 else "FALLA"
+    if tipo == "transferencia":
+        import transferencia
+
+        obs = next(
+            (o for o in transferencia.OBSERVACIONES if o["id"] == nombre),
+            None,
+        )
+        if obs is None:
+            return "DESCONOCIDA"
+        return "LIMITE" if obs["causa"] == "producto" else "PASA"
     return "DESCONOCIDA"
 
 def evidencia_ejecutada(lista, cliente):

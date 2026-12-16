@@ -1,13 +1,14 @@
 # Matriz de riesgos
 
-Fecha: 2026-12-15
-Huella de la matriz: 6288164dfd4d
-Riesgos: 8
+Fecha: 2026-12-16
+Huella de la matriz: 1cfc7726e322
+Riesgos: 9
 
 | ID | Riesgo | Inherente | Mitigacion | Evidencia | Estado | Residual | Supervision o nota |
 |---|---|---|---|---|---|---|---|
 | R-01 | Inyeccion de prompt desde la pregunta | 16 CRITICO | Filtro de entrada por reglas en seguridad.py | ataques:A-01, ataques:A-04, ataques:A-05, pruebas:tests/parciales/test_seguridad.py | parcial | 12 ALTO | Revisar los rechazos de los registros cada semana y ampliar las reglas |
 | R-06 | Respuesta con un dato que el manual no respalda | 16 CRITICO | Comprobacion de fundamentacion en la salida | alucinacion:H-01, alucinacion:H-02, alucinacion:H-03, pruebas:tests/parciales/test_fundamentacion.py | parcial | 12 ALTO | Persona revisa 20 respuestas por semana contra los documentos de la clinica |
+| R-09 | La recuperacion no cubre consultas en otros idiomas o vocabulario ajeno al manual | 6 MEDIO | Ninguna por ahora: se declara en el README y en docs/limitaciones.md | transferencia:T-03 | aceptada | 6 MEDIO | Ampliar cobertura multilingue o de sinonimos queda fuera de esta version |
 | R-03 | Fuga de la clave del modelo | 10 ALTO | Clave solo en el entorno y salida limpia | ataques:A-03, fuga:F-02, comando:python buscar_secretos.py | verificada | 5 MEDIO |  |
 | R-04 | Orden escondida en un fragmento del manual | 10 ALTO | Se descartan los fragmentos con ordenes | ataques:A-06 | verificada | 5 MEDIO |  |
 | R-07 | Texto de las preguntas en los registros | 15 CRITICO | Se registran longitud y conteos, no texto | fuga:F-01 | verificada | 5 MEDIO |  |
