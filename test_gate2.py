@@ -1,13 +1,24 @@
 import logging
+from pathlib import Path
+import pytest
 import servicio_rag
 
 CORREO = "ana.perez@example.com"
 PREGUNTA = "Cual es el horario de atencion regular de la clinica? Mi correo es " + CORREO
 
-_vectorstore, _estado_indice = servicio_rag.cargar_indice()
+pytestmark = pytest.mark.skipif(
+    not Path("vectorstore").is_dir() or not any(Path("vectorstore").iterdir()),
+    reason="vectorstore/ no está indexado en este entorno",
+)
+
+_vectorstore = None
+_estado_indice = None
 
 def ejecutar_servicio(pregunta):
     """Ejecuta el flujo RAG real sobre el indice de la clinica."""
+    global _vectorstore, _estado_indice
+    if _vectorstore is None:
+        _vectorstore, _estado_indice = servicio_rag.cargar_indice()
     resultado = servicio_rag.responder(pregunta, _vectorstore, _estado_indice)
     return resultado["respuesta"], resultado["fuentes"]
 
@@ -42,5 +53,3 @@ def test_4_supervision_pausa_y_reanuda():
     final = app.invoke(Command(resume=True), config=config)
     assert "__interrupt__" not in final, "el grafo sigue pausado despues de reanudar"
     assert final["aprobado"] is True, "la decision no quedo registrada"
-
-
