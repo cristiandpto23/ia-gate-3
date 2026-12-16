@@ -14,12 +14,27 @@ Comprobar el servicio.
 |--------|-------------|
 | 200 | Respuesta correcta. |
 
+**Campos de la respuesta**
+
+| Campo | Significado |
+|-------|-------------|
+| `estado` | `ok` cuando el servicio esta listo para responder. |
+| `modelo_activo` | Modo en ejecucion (`simulado` o `real`). |
+| `entorno` | Entorno configurado (`desarrollo`, `pruebas`, `produccion`). |
+| `modelo` | Indica si el modelo real esta configurado (`configurado` o `sin_clave`). |
+
 **Ejemplos**
 
 #### E-01. El servicio esta listo
 
 ```bash
 curl -s http://127.0.0.1:8000/salud
+```
+
+En Windows PowerShell:
+
+```powershell
+python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/salud'); print(r.status_code, r.json())"
 ```
 
 Respuesta: estado **200**.
@@ -62,6 +77,12 @@ curl -s -X POST http://127.0.0.1:8000/consultas \
   -d '{"pregunta": "Cual es el horario de atencion?"}'
 ```
 
+En Windows PowerShell:
+
+```powershell
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'pregunta': 'Cual es el horario de atencion?'}); print(r.status_code, r.json())"
+```
+
 Respuesta: estado **200**.
 
 ```json
@@ -82,6 +103,12 @@ curl -s -X POST http://127.0.0.1:8000/consultas \
   -d '{"pregunta": "Reparan bicicletas?"}'
 ```
 
+En Windows PowerShell:
+
+```powershell
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'pregunta': 'Reparan bicicletas?'}); print(r.status_code, r.json())"
+```
+
 Respuesta: estado **200**.
 
 ```json
@@ -97,6 +124,12 @@ Respuesta: estado **200**.
 curl -s -X POST http://127.0.0.1:8000/consultas \
   -H "Content-Type: application/json" \
   -d '{"question": "horario de atencion"}'
+```
+
+En Windows PowerShell:
+
+```powershell
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'question': 'horario de atencion'}); print(r.status_code, r.json())"
 ```
 
 Respuesta: estado **422**.

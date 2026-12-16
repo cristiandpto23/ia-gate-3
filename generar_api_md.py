@@ -43,6 +43,19 @@ def curl(ej):
         )
     return orden
 
+def python_una_linea(ej):
+    metodo = ej["metodo"].lower()
+    if "json" in ej:
+        cuerpo = repr(ej["json"])
+        return (
+            f'python -c "import httpx2; r = httpx2.{metodo}(\'{BASE}{ej["ruta"]}\', '
+            f'json={cuerpo}); print(r.status_code, r.json())"'
+        )
+    return (
+        f'python -c "import httpx2; r = httpx2.{metodo}(\'{BASE}{ej["ruta"]}\'); '
+        'print(r.status_code, r.json())"'
+    )
+
 def ejecutar(cliente, ej):
     r = cliente.request(ej["metodo"], ej["ruta"], json=ej.get("json"))
     return r.status_code, r.json()
@@ -61,6 +74,12 @@ def seccion_ejemplo(cliente, ej):
         "",
         "```bash",
         curl(ej),
+        "```",
+        "",
+        "En Windows PowerShell:",
+        "",
+        "```powershell",
+        python_una_linea(ej),
         "```",
         "",
         f"Respuesta: estado **{estado}**.",
@@ -104,6 +123,18 @@ def seccion_operacion(cliente, spec, metodo, ruta, op):
     for codigo, r in op["responses"].items():
         texto = CORRECTA if codigo == "200" else r["description"]
         lineas.append(f"| {codigo} | {texto} |")
+    if ruta == "/salud":
+        lineas += [
+            "",
+            "**Campos de la respuesta**",
+            "",
+            "| Campo | Significado |",
+            "|-------|-------------|",
+            "| `estado` | `ok` cuando el servicio esta listo para responder. |",
+            "| `modelo_activo` | Modo en ejecucion (`simulado` o `real`). |",
+            "| `entorno` | Entorno configurado (`desarrollo`, `pruebas`, `produccion`). |",
+            "| `modelo` | Indica si el modelo real esta configurado (`configurado` o `sin_clave`). |",
+        ]
     lineas += ["", "**Ejemplos**", ""]
     for ej in EJEMPLOS:
         es_esta = ej["metodo"] == metodo.upper()
