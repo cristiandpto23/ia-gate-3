@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-15 14:02:59 |
-| Commit del código | 1b5bdab (sin cambios) |
+| Fecha (UTC) | 2026-12-17 05:00:12 |
+| Commit del código | fc5069e (sin cambios) |
 | Python | 3.12.4 |
 | Imágenes | perla-del-norte/api:0.3 (healthy), perla-del-norte/interfaz:0.1 (healthy) |
 
@@ -18,12 +18,12 @@
 | API | real | contenedor perla-del-norte/api |
 | Recuperación | simulado | manual en memoria (cadena.py) |
 | Datos de pedidos | simulado | PEDIDOS en logica.py |
-| Modelo | respaldo | ModeloRespaldo, porque el modelo real no esta listo |
+| Modelo | simulado | ModeloSimulado, sin red ni clave |
 
 ## Resultados
 
 - Escenarios: 14 de 14 cumplidos (por la interfaz).
-- Pruebas automáticas: 72 pasan, 0 fallan.
+- Pruebas automáticas: 148 pasan, 0 fallan.
 - Ajustes: 3 iteraciones, 2 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
