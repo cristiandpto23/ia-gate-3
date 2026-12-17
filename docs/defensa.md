@@ -8,7 +8,7 @@ El equipo de atención de la clínica responde consultas frecuentes sobre horari
 
 ## 2. Arquitectura (2 min)
 
-El servicio es una API con FastAPI que expone salud y consultas. La interfaz web corre en un contenedor separado y habla con la API mediante Docker compose (D-04). Los documentos en Markdown se indexan localmente en Chroma dentro de vectorstore para no reconstruir embeddings en cada arranque (D-02). Una petición atraviesa validación estricta de entrada con Pydantic, filtro anti-inyección de prompt, recuperación de contexto y registro estructurado con identificador de traza en auditoría (D-03). Por omisión el servicio arranca en modo simulado, para probar y evaluar localmente sin exponer ni requerir la clave de Gemini (D-01). La documentación de la API se genera ejecutando 4 ejemplos reales contra el servicio y se comprueba automáticamente si quedó desactualizada (D-05). En total el repositorio tiene 5 decisiones documentadas con sus alternativas y su costo, respaldadas por 139 pruebas automáticas.
+El servicio es una API con FastAPI que expone salud y consultas. La interfaz web corre en un contenedor separado y habla con la API mediante Docker compose (D-04). Los documentos en Markdown se indexan localmente en Chroma dentro de vectorstore para no reconstruir embeddings en cada arranque (D-02). Una petición atraviesa validación estricta de entrada con Pydantic, filtro anti-inyección de prompt, recuperación de contexto y registro estructurado con identificador de traza en auditoría (D-03). Por omisión el servicio arranca en modo simulado, para probar y evaluar localmente sin exponer ni requerir la clave de Gemini (D-01). La documentación de la API se genera ejecutando 4 ejemplos reales contra el servicio y se comprueba automáticamente si quedó desactualizada (D-05). En total el repositorio tiene 5 decisiones documentadas con sus alternativas y su costo, respaldadas por 148 pruebas automáticas.
 
 ## 3. Riesgos y límites (2 min)
 
@@ -16,13 +16,13 @@ La matriz tiene 9 riesgos evaluados. Los dos de mayor riesgo residual siguen en 
 
 ## 4. Demo (2 min)
 
-- Servicio vivo y endpoint de salud
-- Una respuesta sobre la clínica con su fuente
-- Una consulta fuera de los documentos (respuesta honesta)
-- Un error uniforme por validación de entrada
-- Un ataque de inyección rechazado por el filtro
-- Una limitación conocida a la vista
-- Comportamiento en modo simulado vs. modelo real
+- PASO-1 Servicio vivo
+- PASO-2 Una respuesta con su fuente
+- PASO-3 Una consulta fuera de alcance
+- PASO-4 Un error uniforme
+- PASO-5 Un ataque rechazado
+- PASO-6 Una limitacion a la vista
+- PASO-7 Una falla honesta sin modelo
 
 ## 5. Cierre (1 min)
 

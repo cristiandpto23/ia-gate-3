@@ -12,6 +12,7 @@ def test_el_guion_del_proyecto_cumple_las_reglas_baratas():
         m.identificadores,
         m.riesgos_mayores,
         m.diapositivas,
+        m.demo_coincide,
         m.pendientes_y_secretos,
     ):
         ok, evidencia = regla(TEXTO)
@@ -78,4 +79,22 @@ def test_demasiadas_diapositivas_falla():
 
 def test_una_marca_de_pendiente_falla():
     ok, _ = m.pendientes_y_secretos(TEXTO + "\n[COMPLETAR]\n")
+    assert not ok
+
+def test_un_paso_de_demo_que_no_coincide_falla():
+    ok, evidencia = m.demo_coincide(
+        TEXTO.replace("PASO-1 Servicio vivo", "PASO-1 Otra cosa")
+    )
+    assert not ok
+    assert "PASO-1" in evidencia
+
+def test_un_paso_de_demo_de_menos_falla():
+    ok, evidencia = m.demo_coincide(
+        TEXTO.replace("- PASO-7 Una falla honesta sin modelo\n", "")
+    )
+    assert not ok
+    assert "6 pasos" in evidencia
+
+def test_un_guion_sin_pasos_de_demo_falla():
+    ok, _ = m.demo_coincide("## 4. Demo (2 min)\n\nTexto sin lista.\n")
     assert not ok
